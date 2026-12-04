@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netcongestie-nl"
+version = "0.1.0"
+description = "Normalized public dataset of Dutch electricity grid congestion (netcongestie)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "netcongestie-nl contributors" }]
+keywords = ["netherlands", "electricity", "congestion", "open-data", "netcongestie"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11", "pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+netcongestie = "netcongestie.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zkalinin41-png/netcongestie-nl"
+Source = "https://github.com/zkalinin41-png/netcongestie-nl"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+netcongestie = [
+  "py.typed",
+  "fixtures/*",
+  "site/*",
+  "site/vendor/*",
+  "site/vendor/images/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+python_version = "3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

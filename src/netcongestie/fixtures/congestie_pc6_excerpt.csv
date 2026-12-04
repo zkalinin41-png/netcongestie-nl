@@ -1,0 +1,61 @@
+postcode;afname;opwek;voedingsgebied_id;voedingsgebied_naam;tennet_id;RNB_postcode;Gemeentecode;Gemeentenaam;provincie
+7471AA;1;1;GO;GO - Goor;Station Goor 110 kV;Coteq;1735,0;Hof van Twente;Overijssel
+7471AB;1;1;GO;GO - Goor;Station Goor 110 kV;Coteq;1735,0;Hof van Twente;Overijssel
+7471AC;1;1;GO;GO - Goor;Station Goor 110 kV;Coteq;1735,0;Hof van Twente;Overijssel
+7471AD;1;1;GO;GO - Goor;Station Goor 110 kV;Coteq;1735,0;Hof van Twente;Overijssel
+7471AE;1;1;GO;GO - Goor;Station Goor 110 kV;Coteq;1735,0;Hof van Twente;Overijssel
+7571AA;2;2;ODZ;ODZ - Oldenzaal;Station Oldenzaal 110 kV;Coteq;173,0;Oldenzaal;Overijssel
+7571AB;2;2;ODZ;ODZ - Oldenzaal;Station Oldenzaal 110 kV;Coteq;173,0;Oldenzaal;Overijssel
+7571AC;2;2;ODZ;ODZ - Oldenzaal;Station Oldenzaal 110 kV;Coteq;173,0;Oldenzaal;Overijssel
+7571AD;2;2;ODZ;ODZ - Oldenzaal;Station Oldenzaal 110 kV;Coteq;173,0;Oldenzaal;Overijssel
+7571AE;2;2;ODZ;ODZ - Oldenzaal;Station Oldenzaal 110 kV;Coteq;173,0;Oldenzaal;Overijssel
+5374HN;3;3;UD;UD Uden;Station Uden 150 kV;Enexis;1991,0;Maashorst;Noord-Brabant
+5052RH;1;3;TBZ;TBZ Tilburg Zuid;Station Tilburg Zuid 150 kV;Enexis;785,0;Goirle;Noord-Brabant
+5374HM;3;3;UD;UD Uden;Station Uden 150 kV;Enexis;1991,0;Maashorst;Noord-Brabant
+5052RE;1;3;TBZ;TBZ Tilburg Zuid;Station Tilburg Zuid 150 kV;Enexis;785,0;Goirle;Noord-Brabant
+5374HL;3;3;UD;UD Uden;Station Uden 150 kV;Enexis;1991,0;Maashorst;Noord-Brabant
+5052RD;1;3;TBZ;TBZ Tilburg Zuid;Station Tilburg Zuid 150 kV;Enexis;785,0;Goirle;Noord-Brabant
+5374HK;3;3;UD;UD Uden;Station Uden 150 kV;Enexis;1991,0;Maashorst;Noord-Brabant
+5052RC;1;3;TBZ;TBZ Tilburg Zuid;Station Tilburg Zuid 150 kV;Enexis;785,0;Goirle;Noord-Brabant
+5374HJ;3;3;UD;UD Uden;Station Uden 150 kV;Enexis;1991,0;Maashorst;Noord-Brabant
+5052RB;1;3;TBZ;TBZ Tilburg Zuid;Station Tilburg Zuid 150 kV;Enexis;785,0;Goirle;Noord-Brabant
+1792BG;3;2;OS TEXEL 10-1i;OS TEXEL 10-1i;Station Anna Paulowna 150;Liander;448,0;Texel;Noord-Holland
+1792AH;3;2;OS TEXEL 10-1i;OS TEXEL 10-1i;Station Anna Paulowna 150;Liander;448,0;Texel;Noord-Holland
+7131XW;3;2;OS DALE 10-1i;OS DALE 10-1i;Station Dale 150;Liander;1586,0;Oost Gelre;Gelderland
+7131GC;3;2;OS DALE 10-1i;OS DALE 10-1i;Station Dale 150;Liander;1586,0;Oost Gelre;Gelderland
+1792CV;3;2;OS TEXEL 10-1i;OS TEXEL 10-1i;Station Anna Paulowna 150;Liander;448,0;Texel;Noord-Holland
+7131AE;3;2;OS DALE 10-1i;OS DALE 10-1i;Station Dale 150;Liander;1586,0;Oost Gelre;Gelderland
+7131HM;3;2;OS DALE 10-1i;OS DALE 10-1i;Station Dale 150;Liander;1586,0;Oost Gelre;Gelderland
+1792BN;3;2;OS TEXEL 10-1i;OS TEXEL 10-1i;Station Anna Paulowna 150;Liander;448,0;Texel;Noord-Holland
+7131PK;3;2;OS DALE 10-1i;OS DALE 10-1i;Station Dale 150;Liander;1586,0;Oost Gelre;Gelderland
+1792CA;3;2;OS TEXEL 10-1i;OS TEXEL 10-1i;Station Anna Paulowna 150;Liander;448,0;Texel;Noord-Holland
+7901AA;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+7901AB;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+7901AC;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+7901AD;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+7901AE;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+7902AA;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+7902AB;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+7902AC;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+7902AD;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+7902AE;3;3;HGV;HGV-Hoogeveen;Station Hoogeveen 110 kV;Rendo;118,0;Hoogeveen;Drenthe
+3132BH;1;1;TT015_10;Vlaardingen West ;Station Rotterdam Marconistraat 150 kV;Stedin;622,0;Vlaardingen;Zuid-Holland
+3436AD;1;1;TS051_10;Vreeswijk ;Station Nieuwegein 150;Stedin;356,0;Nieuwegein;Utrecht
+3132BG;1;1;TT015_10;Vlaardingen West ;Station Rotterdam Marconistraat 150 kV;Stedin;622,0;Vlaardingen;Zuid-Holland
+3436AC;1;1;TS051_10;Vreeswijk ;Station Nieuwegein 150;Stedin;356,0;Nieuwegein;Utrecht
+3132BE;1;1;TT015_10;Vlaardingen West ;Station Rotterdam Marconistraat 150 kV;Stedin;622,0;Vlaardingen;Zuid-Holland
+3436AB;1;1;TS051_10;Vreeswijk ;Station Nieuwegein 150;Stedin;356,0;Nieuwegein;Utrecht
+3132BD;1;1;TT015_10;Vlaardingen West ;Station Rotterdam Marconistraat 150 kV;Stedin;622,0;Vlaardingen;Zuid-Holland
+3436AA;1;1;TS051_10;Vreeswijk ;Station Nieuwegein 150;Stedin;356,0;Nieuwegein;Utrecht
+3132BC;1;1;TT015_10;Vlaardingen West ;Station Rotterdam Marconistraat 150 kV;Stedin;622,0;Vlaardingen;Zuid-Holland
+3436ZZ;1;0;TS054_10;Jutphaas ;Station Oudenrijn 150;Stedin;356,0;Nieuwegein;Utrecht
+2691ME;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland
+2685LG;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland
+2685SN;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland
+2685XM;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland
+2691DM;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland
+2691VA;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland
+2685CB;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland
+2685RP;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland
+2691PB;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland
+2691RP;0;2;Westerlee;Westerlee;Station Westerlee 150 kV;Westland;1783,0;Westland;Zuid-Holland

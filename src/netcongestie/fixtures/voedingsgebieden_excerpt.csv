@@ -1,0 +1,17 @@
+voedingsgebied_id;jaar;aanwezige_transportcapaciteit_invoeding;aanwezige_transportcapaciteit_afname;benodigde_transportcapaciteit_invoeding;benodigde_transportcapaciteit_afname;unieke_verzoeken_invoeding;unieke_verzoeken_afname;wachtrij_invoeding;wachtrij_afname;voorspelde_capaciteit_invoeding;voorspelde_capaciteit_afname;info;congestie_url;jaartal_opgelost_invoeding;jaartal_opgelost_afname;start;eind;kwartaal;RNB;provincie
+118065277_23;2026;;;;;0,0;0,0;0,0;0,0;;;;;;;;;;Stedin;Zuid-Holland
+AMLM;2026;78,49;85,6;24,0400672818014;79,76469791975548;46,0;49,0;55,260999999999996;11,93;;;;https://www.enexis.nl/zakelijk/netcapaciteit/congestie/congestie-onderzoeken;2029,0;2029,0;;;;Coteq, Enexis;Overijssel
+ARI;2026;98,52;108,78;95,87351425674152;68,98312116617569;57,0;96,0;68,666;49,863;;;;https://www.enexis.nl/zakelijk/netcapaciteit/congestie/congestie-onderzoeken;2031,0;2031,0;;;;Enexis;Noord-Brabant
+Amstelveen;2026;63,0;56,0;16,0;53,0;;33,0;;7,22094;;;;https://www.liander.nl/grootzakelijk/capaciteit-op-het-net/congestieonderzoeken;;2032,0;2026-01-01;2026-12-31;4;Liander;Noord-Holland
+De Lier;2026;315,0;315,0;240,0;104,0;0,0;0,0;0,0;0,0;;;;;;;;;;Westland;Zuid-Holland
+GO;2026;86,39;86,39;56,5275397708002;44,20241828019267;21,0;36,0;48,431000000000004;4,213;;;;https://www.enexis.nl/zakelijk/netcapaciteit/congestie/congestie-onderzoeken;2030,0;2026,0;;;;Coteq, Enexis;Gelderland, Overijssel
+HGV;2026;97,53;103,75;114,83646570147;107,1302157883234;29,0;46,0;9,023;41,975;;;2a, 2b, 3a, 3b worden door bovenliggende netbeheerder bepaald;https://www.enexis.nl/zakelijk/netcapaciteit/congestie/congestie-onderzoeken;;2027,0;;;;Enexis, Rendo;Drenthe, Overijssel
+ODZ;2026;82,81;85,08;43,2068384546088;58,98765785048361;37,0;59,0;8,338;11,328;;;;https://www.enexis.nl/zakelijk/netcapaciteit/congestie/congestie-onderzoeken;2026,0;2026,0;;;;Coteq, Enexis;Overijssel
+OS DALE 10-1i;2026;76,0;57,0;61,0;68,0;41,0;70,0;10,824;9,5123;;;;https://www.liander.nl/grootzakelijk/capaciteit-op-het-net/congestieonderzoeken;2033,0;2033,0;2026-01-01;2026-12-31;4;Liander;Gelderland
+OS TEXEL 10-1i;2026;20,0;20,0;9,0;18,0;18,0;28,0;1,663;14,6514;;;;https://www.liander.nl/grootzakelijk/capaciteit-op-het-net/congestieonderzoeken;;2028,0;2026-01-01;2026-12-31;4;Liander;Noord-Holland
+TBZ;2026;121,99;136,67;107,4565384678;120,6964820405885;96,0;159,0;22,663;46,923;;;;https://www.enexis.nl/zakelijk/netcapaciteit/congestie/congestie-onderzoeken;2028,0;2028,0;;;;Enexis;Noord-Brabant
+TS051_10;2026;;;;;0,0;0,0;0,0;0,0;;;;;;;;;;Stedin;Utrecht
+TS054_10;2026;;;;;5,0;50,0;0,83;1,508;;;;;;;;;;Stedin;Utrecht
+TT015_10;2026;;;;;0,0;0,0;0,0;0,0;;;;;;;;;;Stedin;Zuid-Holland
+UD;2026;99,03;117,24;95,39946325609999;101,6508392927927;108,0;168,0;46,642;57,33;;;;https://www.enexis.nl/zakelijk/netcapaciteit/congestie/congestie-onderzoeken;2031,0;2031,0;;;;Enexis;Noord-Brabant
+Westerlee;2026;378,0;378,0;378,0;240,0;171,0;0,0;104,0;0,0;;;;;;;;;;Westland;Zuid-Holland

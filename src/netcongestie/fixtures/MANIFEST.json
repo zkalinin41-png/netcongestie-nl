@@ -1,0 +1,23 @@
+{
+  "retrieved_at": "2026-12-04T15:45:00Z",
+  "note": "Recorded partial responses from live sources on 2026-12-04. The CSV files are unmodified excerpts (header plus selected original lines), not the full national files. pdok_pc4_responses.json is a JSON array of unmodified OGC API Features responses for the postcode4 values present in the postcode excerpt.",
+  "postcode_source_url": "https://data.partnersinenergie.nl/api/download/congestie_pc6.csv",
+  "supply_area_source_url": "https://data.partnersinenergie.nl/api/download/voedingsgebieden.csv",
+  "geometry_source_url": "https://api.pdok.nl/cbs/postcode4/ogc/v1/collections/postcode4/items",
+  "postcode4": [
+    "1792",
+    "2685",
+    "2691",
+    "3132",
+    "3436",
+    "5052",
+    "5374",
+    "7131",
+    "7471",
+    "7571",
+    "7901",
+    "7902"
+  ],
+  "postcode6_rows": 60,
+  "supply_area_rows": 16
+}
