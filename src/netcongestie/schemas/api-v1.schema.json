@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zkalinin41-png.github.io/netcongestie-nl/api/v1/schema.json",
+  "title": "netcongestie-nl API v1",
+  "$defs": {
+    "index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["api_version", "snapshot_date", "retrieved_at", "base_url", "area_count", "deep_link", "endpoints"],
+      "properties": {
+        "api_version": {"const": "1.0.0"},
+        "title": {"type": "string"},
+        "snapshot_date": {"type": ["string", "null"]},
+        "retrieved_at": {"type": ["string", "null"]},
+        "base_url": {"type": "string"},
+        "area_count": {"type": "integer", "minimum": 0},
+        "deep_link": {"type": "string"},
+        "endpoints": {
+          "type": "object",
+          "required": ["index", "meta", "postcodes", "changes", "schema", "area"],
+          "properties": {
+            "index": {"const": "index.json"},
+            "meta": {"const": "meta.json"},
+            "postcodes": {"const": "postcodes.json"},
+            "changes": {"const": "changes.json"},
+            "schema": {"const": "schema.json"},
+            "area": {"const": "areas/{slug}.json"}
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["license", "attribution"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "title": {"type": ["string", "null"]},
+        "source_url": {"type": ["string", "null"]},
+        "license": {"type": "string"},
+        "license_url": {"type": ["string", "null"]},
+        "attribution": {"type": "string"}
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["api_version", "snapshot_date", "retrieved_at", "operators", "attribution", "sources"],
+      "properties": {
+        "api_version": {"const": "1.0.0"},
+        "snapshot_date": {"type": ["string", "null"]},
+        "retrieved_at": {"type": ["string", "null"]},
+        "content_hash": {"type": ["string", "null"]},
+        "demo": {"type": "boolean"},
+        "operators": {"type": "array", "items": {"type": "string"}},
+        "attribution": {"type": ["string", "null"]},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}}
+      }
+    },
+    "direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "status_code", "queue_mw", "queue_requests", "relief_year", "capacity_mw"],
+      "properties": {
+        "status": {"type": ["string", "null"]},
+        "status_code": {"type": ["integer", "null"]},
+        "status_label_nl": {"type": ["string", "null"]},
+        "queue_mw": {"type": ["number", "null"]},
+        "queue_requests": {"type": ["number", "null"]},
+        "relief_year": {"type": ["integer", "null"]},
+        "capacity_mw": {"type": ["number", "null"]}
+      }
+    },
+    "history_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["retrieved_at", "direction", "before_status", "after_status"],
+      "properties": {
+        "retrieved_at": {"type": ["string", "null"]},
+        "direction": {"type": ["string", "null"]},
+        "before_status": {},
+        "after_status": {},
+        "before_code": {},
+        "after_code": {}
+      }
+    },
+    "area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["api_version", "id", "slug", "url", "map_url", "area_type", "area_id", "operator", "retrieved_at", "offtake", "feed_in", "history", "license", "attribution", "source_url"],
+      "properties": {
+        "api_version": {"const": "1.0.0"},
+        "id": {"type": "string"},
+        "slug": {"type": "string"},
+        "url": {"type": "string"},
+        "map_url": {"type": "string"},
+        "area_type": {"enum": ["postcode4", "supply_area"]},
+        "area_id": {"type": "string"},
+        "area_name": {"type": ["string", "null"]},
+        "operator": {"type": "string"},
+        "municipality": {"type": ["string", "null"]},
+        "province": {"type": ["string", "null"]},
+        "lat": {"type": ["number", "null"]},
+        "lon": {"type": ["number", "null"]},
+        "supply_area_id": {"type": ["string", "null"]},
+        "year": {"type": ["integer", "null"]},
+        "retrieved_at": {"type": ["string", "null"]},
+        "offtake": {"anyOf": [{"$ref": "#/$defs/direction"}, {"type": "null"}]},
+        "feed_in": {"anyOf": [{"$ref": "#/$defs/direction"}, {"type": "null"}]},
+        "history": {"type": "array", "items": {"$ref": "#/$defs/history_item"}},
+        "license": {"type": ["string", "null"]},
+        "license_url": {"type": ["string", "null"]},
+        "attribution": {"type": ["string", "null"]},
+        "source_url": {"type": ["string", "null"]}
+      }
+    },
+    "postcodes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["api_version", "postcodes"],
+      "properties": {
+        "api_version": {"const": "1.0.0"},
+        "postcodes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "slug", "operator", "url"],
+              "properties": {
+                "id": {"type": "string"},
+                "slug": {"type": "string"},
+                "operator": {"type": "string"},
+                "url": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": ["id", "direction", "map_url", "before_status", "after_status"],
+      "properties": {
+        "retrieved_at": {"type": ["string", "null"]},
+        "id": {"type": "string"},
+        "slug": {"type": ["string", "null"]},
+        "record_id": {"type": "string"},
+        "area_id": {},
+        "operator": {},
+        "direction": {"enum": ["offtake", "feed_in"]},
+        "before_status": {},
+        "after_status": {},
+        "before_code": {},
+        "after_code": {},
+        "url": {"type": ["string", "null"]},
+        "map_url": {"type": "string"}
+      }
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["api_version", "changes", "truncated"],
+      "properties": {
+        "api_version": {"const": "1.0.0"},
+        "since": {"type": ["string", "null"]},
+        "month": {"type": ["string", "null"]},
+        "note": {"type": ["string", "null"]},
+        "truncated": {"type": "boolean"},
+        "changes": {"type": "array", "items": {"$ref": "#/$defs/change"}}
+      }
+    }
+  }
+}

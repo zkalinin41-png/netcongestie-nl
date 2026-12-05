@@ -32,6 +32,35 @@ export function App() {
   const [addressNote, setAddressNote] = useState("");
   const text = copy(lang);
 
+  function openPoint(point: Point) {
+    setSelected(point);
+    const next = `#area=${encodeURIComponent(`pc4:${point.pc4}:${point.op}`)}`;
+    if (window.location.hash !== next) {
+      const path = `${window.location.pathname}${window.location.search}`;
+      window.history.replaceState(null, "", `${path}${next}`);
+    }
+  }
+
+  function closePoint() {
+    setSelected(null);
+    if (window.location.hash.startsWith("#area=")) {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
+  }
+
+  useEffect(() => {
+    if (!mapFile) return;
+    const hash = window.location.hash;
+    if (!hash.startsWith("#area=")) return;
+    const id = decodeURIComponent(hash.slice("#area=".length));
+    const parts = id.split(":");
+    if (parts[0] !== "pc4" || parts.length < 3) return;
+    const pc4 = parts[1];
+    const op = parts.slice(2).join(":");
+    const point = mapFile.points.find((item) => item.pc4 === pc4 && item.op === op);
+    if (point) setSelected(point);
+  }, [mapFile]);
+
   useEffect(() => {
     document.documentElement.lang = lang === "nl" ? "nl" : "en";
     localStorage.setItem("lang", lang);
@@ -220,7 +249,7 @@ export function App() {
               {!mapFile && !error ? <li className="text-sm text-muted">{text.loading}</li> : null}
               {shown.map((point) => (
                 <li key={point.pc4 + point.op}>
-                  <button type="button" role="option" aria-selected={selected?.pc4 === point.pc4 && selected.op === point.op} className="flex w-full items-center gap-2 rounded-md border border-line bg-panel px-2 py-1.5 text-left text-sm" onClick={() => setSelected(point)}>
+                  <button type="button" role="option" aria-selected={selected?.pc4 === point.pc4 && selected.op === point.op} className="flex w-full items-center gap-2 rounded-md border border-line bg-panel px-2 py-1.5 text-left text-sm" onClick={() => openPoint(point)}>
                     <Swatch code={direction === "af" ? point.af : point.in} />
                     <span>{point.pc4} {point.op}</span>
                     <span className="truncate text-muted">{point.mun}</span>
@@ -232,15 +261,15 @@ export function App() {
             <p className="text-sm text-muted">{text.indicative}</p>
           </aside>
           <div id="map" className="min-h-[52vh] flex-1 lg:min-h-0">
-            <MapCanvas points={filtered} direction={direction} query={query.trim()} onSelect={setSelected} />
+            <MapCanvas points={filtered} direction={direction} query={query.trim()} onSelect={openPoint} />
           </div>
         </div>
       )}
       {view === "changes" && !embed ? <Changes text={text} history={history} /> : null}
       {view === "places" && !embed ? <Places text={text} aggregates={aggregates} onPick={(name) => { setQuery(name); setView("map"); }} /> : null}
       {view === "data" && !embed ? <DataView text={text} aggregates={aggregates} supply={supply} points={mapFile?.points ?? []} /> : null}
-      <AreaSheet point={selected} direction={direction} text={text} history={history} onClose={() => setSelected(null)} />
-      <CommandPalette open={palette} text={text} points={mapFile?.points ?? []} onClose={() => setPalette(false)} onPick={(point) => { setSelected(point); setQuery(point.pc4); setPalette(false); setView("map"); }} />
+      <AreaSheet point={selected} direction={direction} text={text} history={history} onClose={closePoint} />
+      <CommandPalette open={palette} text={text} points={mapFile?.points ?? []} onClose={() => setPalette(false)} onPick={(point) => { openPoint(point); setQuery(point.pc4); setPalette(false); setView("map"); }} />
     </div>
   );
 }
