@@ -34,6 +34,12 @@ test("mobile layout keeps search and map", async ({ page }) => {
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
 });
 
+test("area hash opens the drawer", async ({ page }) => {
+  await page.goto("/#area=" + encodeURIComponent("pc4:7471:Coteq"));
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("dialog")).toContainText("7471");
+});
+
 test("screenshots", async ({ page }) => {
   test.skip(!process.env.SHOTS, "local screenshot run");
   await page.setViewportSize({ width: 1280, height: 800 });

@@ -129,6 +129,8 @@ Postcode6 rows are rolled up to postcode4. The stored colour is the highest code
 
 ## API
 
+The stable contract is [docs/api.md](docs/api.md), published at `https://zkalinin41-png.github.io/netcongestie-nl/api/v1/`. A map link is `/#area=` plus the percent-encoded area id, for example `/#area=pc4%3A7471%3ACoteq`. Pin the `v1.0.0` tag.
+
 Files under `docs/api/`:
 
 | File | What it is |

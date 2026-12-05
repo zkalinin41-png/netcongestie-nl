@@ -6,6 +6,7 @@ from pathlib import Path
 
 from netcongestie.aggregates import build_aggregates
 from netcongestie.alerts import write_feeds
+from netcongestie.api_v1 import write_api_v1
 from netcongestie.exports import to_csv, to_geojson
 from netcongestie.history import build_history
 from netcongestie.resources import dump_json
@@ -17,10 +18,12 @@ def write_products(
     output: Path,
     root: Path,
     records: list[dict[str, object]],
+    payload: dict[str, object],
     *,
     retrieved_at: object,
 ) -> None:
     history = build_history(root)
+    write_api_v1(output, records, history, payload)
     dump_json(output / "api" / "history.json", history)
     dump_json(output / "api" / "aggregates.json", build_aggregates(records))
     dump_json(output / "api" / "supply.json", supply_index(records))

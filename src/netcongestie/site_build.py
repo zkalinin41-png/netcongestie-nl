@@ -33,7 +33,13 @@ def build_site(root: Path) -> Path:
     _write(api / "latest.json", payload)
     _write(api / "meta.json", _meta(payload, typed_records))
     _write(api / "map.json", _map(payload, typed_records))
-    write_products(output, root, typed_records, retrieved_at=payload.get("retrieved_at"))
+    write_products(
+        output,
+        root,
+        typed_records,
+        payload,
+        retrieved_at=payload.get("retrieved_at"),
+    )
     for slug, group in _by_operator(typed_records).items():
         body = dict(payload)
         body["records"] = group

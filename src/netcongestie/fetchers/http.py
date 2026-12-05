@@ -6,7 +6,7 @@ import time
 import urllib.error
 import urllib.request
 
-USER_AGENT = "netcongestie-nl/0.2 (+https://github.com/zkalinin41-png/netcongestie-nl)"
+USER_AGENT = "netcongestie-nl/1.0 (+https://github.com/zkalinin41-png/netcongestie-nl)"
 
 
 class FetchError(Exception):
