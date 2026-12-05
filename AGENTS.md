@@ -7,7 +7,7 @@ After a compaction, read this file and the head of `docs/agent-memory/WORKLOG.md
 ## Architecture
 
 - Python package in `src/netcongestie/`. Fetch, normalize, snapshot, then build `docs/`.
-- `web/` is the React map (Vite, Tailwind, Radix). `npm run build` writes `src/netcongestie/site/`. The package copies that into the site.
+- `web/` is the React map (Vite, Tailwind). Dark-first, detail is a side panel. `npm run build` writes `src/netcongestie/site/`. The package copies that into the site.
 - Published JSON lives in `docs/api/`. The stable contract is `docs/api/v1/` (`src/netcongestie/api_v1.py`).
 - `data/snapshots/` and `data/changes.jsonl` are the history. `--demo` uses `src/netcongestie/fixtures/` and must stay offline.
 - GitHub Pages serves `docs/` via `.github/workflows/pages.yml` on push to `main`. The daily data job is `update.yml`.

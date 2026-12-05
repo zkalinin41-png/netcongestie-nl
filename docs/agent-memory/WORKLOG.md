@@ -2,6 +2,10 @@
 
 Rolling notes, newest first. Older notes live in `archive/` and are not loaded unless asked.
 
+## 2026-12-05 UI redesign
+
+The map is dark-first with a left list, the map as the canvas, and area detail in a right panel. Dutch covers the data tab and the grade text. Search waits for sharp tiles. Status red is the worst colour. Places can be filtered and sorted.
+
 ## 2026-12-05 API v1
 
 Published `/api/v1/` so other programs can pin a stable JSON contract: index, meta (licences, attribution, operators), one area file, postcode index, and recent changes. Map links use `#area=` plus the encoded area id. Schema and contract tests ship with tag `v1.0.0`.

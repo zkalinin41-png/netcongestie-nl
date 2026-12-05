@@ -1,47 +1,35 @@
 @import "tailwindcss";
-@import "@fontsource/source-sans-3/latin-400.css";
-@import "@fontsource/source-sans-3/latin-600.css";
-@import "@fontsource/newsreader/latin-500.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #efeae2;
-  --panel: #f7f4ef;
-  --ink: #1a2421;
-  --muted: #3e4a44;
-  --line: #ddd4c6;
-  --pine: #0c5c48;
-  --header: #14332c;
-  --header-ink: #f3f7f4;
-  --shadow: 0 18px 50px rgba(20, 36, 32, 0.16);
-  color-scheme: light;
-}
-
-.dark {
-  --paper: #101412;
-  --panel: #1a211e;
-  --ink: #e7efe9;
-  --muted: #c5d0c8;
-  --line: #2c3833;
-  --pine: #1f8a6a;
-  --header: #0c1210;
-  --header-ink: #e7efe9;
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --bg: #0e0e0c;
+  --bg-2: #141413;
+  --surface: #1a1a18;
+  --surface-2: #242422;
+  --ink: #ececea;
+  --muted: #8d8d86;
+  --line: #2a2a28;
+  --focus: #d0d0c8;
   color-scheme: dark;
 }
 
+html:not(.dark) {
+  --bg: #f4f4f1;
+  --bg-2: #fbfbfa;
+  --surface: #ffffff;
+  --surface-2: #ececea;
+  --ink: #1b1b19;
+  --muted: #6b6b64;
+  --line: #e3e3de;
+  --focus: #1b1b19;
+  color-scheme: light;
+}
+
 @theme inline {
-  --color-paper: var(--paper);
-  --color-panel: var(--panel);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-pine: var(--pine);
-  --color-header: var(--header);
-  --color-header-ink: var(--header-ink);
-  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
-  --font-serif: Newsreader, Georgia, serif;
+  --font-sans: Inter, "Segoe UI", sans-serif;
 }
 
 html,
@@ -52,33 +40,61 @@ body,
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-feature-settings: "tnum" 1;
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.011em;
+  line-height: 1.45;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--pine);
+  outline: 1px solid var(--focus);
   outline-offset: 2px;
 }
 
 .skip {
   position: absolute;
-  left: 12px;
+  left: 8px;
   top: -40px;
-  z-index: 80;
-  background: var(--panel);
-  color: var(--ink);
-  padding: 8px 12px;
+  z-index: 20;
+  background: var(--surface);
+  padding: 6px 10px;
 }
 
 .skip:focus {
-  top: 12px;
+  top: 8px;
+}
+
+.maplibregl-map,
+.maplibregl-canvas {
+  background: var(--bg) !important;
 }
 
 .maplibregl-ctrl-attrib {
-  font-size: 11px;
+  font-size: 10px;
+  background: transparent !important;
+}
+
+.maplibregl-ctrl-group {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+
+.maplibregl-ctrl-group button {
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

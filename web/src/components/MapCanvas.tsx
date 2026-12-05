@@ -1,31 +1,19 @@
 import maplibregl, { type GeoJSONSource, type Map as MlMap } from "maplibre-gl";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 import type { Point } from "@/lib/types";
 import { COLOURS } from "@/lib/types";
 
-const style: maplibregl.StyleSpecification = {
-  version: 8,
-  sources: {
-    osm: {
-      type: "raster",
-      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-      tileSize: 256,
-      attribution: "&copy; OpenStreetMap contributors",
-    },
-  },
-  layers: [{ id: "osm", type: "raster", source: "osm" }],
-};
-
 type Props = {
   points: Point[];
   direction: "af" | "in";
   query: string;
+  dark: boolean;
   onSelect: (point: Point) => void;
 };
 
-export function MapCanvas({ points, direction, query, onSelect }: Props) {
+export function MapCanvas({ points, direction, query, dark, onSelect }: Props) {
   const holder = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MlMap | null>(null);
   const selectRef = useRef(onSelect);
@@ -36,34 +24,21 @@ export function MapCanvas({ points, direction, query, onSelect }: Props) {
   directionRef.current = direction;
   const queryRef = useRef(query);
   queryRef.current = query;
+  const [cover, setCover] = useState(false);
 
   useEffect(() => {
     const node = holder.current;
     if (!node) return;
     const map = new maplibregl.Map({
       container: node,
-      style,
+      style: basemap(dark),
       center: [5.2, 52.15],
       zoom: 6.2,
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => {
-      map.addSource("areas", {
-        type: "geojson",
-        data: collection(pointsRef.current, directionRef.current),
-      });
-      map.addLayer({
-        id: "areas",
-        type: "circle",
-        source: "areas",
-        paint: {
-          "circle-radius": 5.5,
-          "circle-color": ["get", "colour"],
-          "circle-stroke-width": 1,
-          "circle-stroke-color": "#f7f4ef",
-        },
-      });
-      fit(map, pointsRef.current, queryRef.current);
+      addAreas(map, pointsRef.current, directionRef.current);
+      moveTo(map, pointsRef.current, queryRef.current, setCover);
     });
     map.on("click", "areas", (event) => {
       const feature = event.features?.[0];
@@ -83,24 +58,58 @@ export function MapCanvas({ points, direction, query, onSelect }: Props) {
       map.remove();
       mapRef.current = null;
     };
-  }, []);
+  }, [dark]);
 
   useEffect(() => {
     const map = mapRef.current;
-    const source = map?.getSource("areas") as GeoJSONSource | undefined;
-    if (!source) return;
-    source.setData(collection(points, direction));
-    fit(map, points, query);
+    if (!map?.isStyleLoaded() || !map.getSource("areas")) return;
+    (map.getSource("areas") as GeoJSONSource).setData(collection(points, direction));
+    const handle = window.setTimeout(() => moveTo(map, points, query, setCover), 180);
+    return () => window.clearTimeout(handle);
   }, [points, direction, query]);
 
-  return <div ref={holder} className="h-full min-h-[320px] w-full" />;
+  return (
+    <div className="relative h-full min-h-[320px] w-full">
+      <div ref={holder} className="h-full w-full" />
+      {cover ? <div className="absolute inset-0" style={{ background: "var(--bg)" }} /> : null}
+    </div>
+  );
 }
 
-function fit(map: MlMap | null | undefined, points: Point[], query: string) {
-  if (!map || !query || points.length === 0 || points.length > 80) return;
+function basemap(dark: boolean): string {
+  return dark
+    ? "https://tiles.openfreemap.org/styles/dark"
+    : "https://tiles.openfreemap.org/styles/positron";
+}
+
+function addAreas(map: MlMap, points: Point[], direction: "af" | "in") {
+  if (map.getSource("areas")) return;
+  map.addSource("areas", { type: "geojson", data: collection(points, direction) });
+  map.addLayer({
+    id: "areas",
+    type: "circle",
+    source: "areas",
+    paint: {
+      "circle-radius": 4.5,
+      "circle-color": ["get", "colour"],
+      "circle-stroke-width": 1,
+      "circle-stroke-color": "#141413",
+    },
+  });
+}
+
+function moveTo(
+  map: MlMap | null | undefined,
+  points: Point[],
+  query: string,
+  cover: (value: boolean) => void,
+) {
+  if (!map || !query.trim() || points.length === 0 || points.length > 40) return;
   const bounds = new maplibregl.LngLatBounds();
   points.forEach((point) => bounds.extend([point.lon, point.lat]));
-  map.fitBounds(bounds, { padding: 48, maxZoom: 11, duration: 0 });
+  cover(true);
+  map.fitBounds(bounds, { padding: 72, maxZoom: 12, animate: false, duration: 0 });
+  map.once("idle", () => cover(false));
 }
 
 function collection(points: Point[], direction: "af" | "in") {
@@ -114,7 +123,7 @@ function collection(points: Point[], direction: "af" | "in") {
         properties: {
           pc4: point.pc4,
           op: point.op,
-          colour: COLOURS[String(code)] ?? COLOURS["-1"],
+          colour: COLOURS[String(code ?? "")] ?? COLOURS["-1"],
         },
       };
     }),
