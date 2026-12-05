@@ -57,4 +57,7 @@ class CapaciteitskaartFetcher:
 def _decode(payload: bytes, url: str) -> str:
     if not payload:
         raise FetchError(f"Empty response from {url}.")
-    return payload.decode("utf-8-sig")
+    try:
+        return payload.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise FetchError(f"Response from {url} is not valid UTF-8.") from exc

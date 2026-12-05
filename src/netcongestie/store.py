@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from netcongestie.errors import DataError
 from netcongestie.models import ChangeSample, Dataset, DiffResult, Record
 from netcongestie.resources import load_json_text
 
@@ -91,16 +92,26 @@ def read_manifest(root: Path) -> dict[str, object] | None:
     path = manifest_path(root)
     if not path.is_file():
         return None
-    payload = load_json_text(path.read_text(encoding="utf-8"))
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise DataError("manifest.json is not valid UTF-8.") from exc
+    payload = load_json_text(text, source="manifest.json")
     if not isinstance(payload, dict):
-        return None
+        raise DataError("manifest.json is not a JSON object.")
     return {str(key): value for key, value in payload.items()}
 
 
 def load_dataset_records(path: Path) -> dict[str, dict[str, object]]:
-    payload = load_json_text(path.read_text(encoding="utf-8"))
+    if not path.is_file():
+        raise FileNotFoundError(f"Snapshot file {path.name} is missing. Run fetch again.")
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise DataError(f"Snapshot file {path.name} is not valid UTF-8.") from exc
+    payload = load_json_text(text, source=path.name)
     if not isinstance(payload, dict):
-        return {}
+        raise DataError(f"Snapshot file {path.name} is not a JSON object.")
     records = payload.get("records")
     if not isinstance(records, list):
         return {}
@@ -161,6 +172,61 @@ def diff_maps(
     )
 
 
+def colour_changes(
+    previous: dict[str, dict[str, object]],
+    current: dict[str, dict[str, object]],
+) -> list[dict[str, object]]:
+    """Every status change, including areas that appeared or disappeared."""
+
+    events: list[dict[str, object]] = []
+    for key in sorted(set(previous) & set(current)):
+        event = _colour_event(current[key], previous[key], current[key])
+        if event is not None:
+            events.append(event)
+    for key in sorted(set(current) - set(previous)):
+        event = _colour_event(current[key], {}, current[key])
+        if event is not None:
+            events.append(event)
+    for key in sorted(set(previous) - set(current)):
+        before = previous[key]
+        event = _colour_event(before, before, {})
+        if event is not None:
+            events.append(event)
+    return events
+
+
+def _colour_event(
+    identity: dict[str, object],
+    before: dict[str, object],
+    after: dict[str, object],
+) -> dict[str, object] | None:
+    before_status = before.get("status")
+    after_status = after.get("status")
+    before_code = before.get("status_code")
+    after_code = after.get("status_code")
+    if before_status == after_status and before_code == after_code:
+        return None
+    if (
+        before_status is None
+        and after_status is None
+        and before_code is None
+        and after_code is None
+    ):
+        return None
+    return {
+        "id": identity.get("id"),
+        "area_id": identity.get("area_id"),
+        "area_type": identity.get("area_type"),
+        "operator": identity.get("operator"),
+        "direction": identity.get("direction"),
+        "area_name": identity.get("area_name"),
+        "before_status": before_status,
+        "after_status": after_status,
+        "before_code": before_code,
+        "after_code": after_code,
+    }
+
+
 def write_changes(root: Path) -> str:
     """Append a changelog line for the current manifest, if it is new."""
 
@@ -198,9 +264,15 @@ def write_changes(root: Path) -> str:
     previous_name = previous_entry.get("snapshot")
     if not isinstance(previous_name, str):
         raise FileNotFoundError("The previous changelog line has no snapshot name.")
-    previous_records = load_dataset_records(data_dir(root) / previous_name)
+    previous_path = data_dir(root) / previous_name
+    if not previous_path.is_file():
+        raise FileNotFoundError(
+            f"Previous snapshot {previous_name} is missing, so the changelog cannot be diffed."
+        )
+    previous_records = load_dataset_records(previous_path)
     current_records = load_dataset_records(data_dir(root) / snapshot_name)
     result = diff_maps(previous_records, current_records)
+    colours = colour_changes(previous_records, current_records)
     line = {
         "type": "update",
         "retrieved_at": retrieved_at,
@@ -212,10 +284,16 @@ def write_changes(root: Path) -> str:
         "changed": result.changed,
         "sample": [item.to_json() for item in result.sample],
         "sample_truncated": result.sample_truncated,
+        "colour_changes": colours,
         "demo": demo,
     }
     _append(log_path, line)
-    print(f"Changes: {result.added} added, {result.removed} removed, {result.changed} changed.")
+    if result.added == 0 and result.removed == 0 and result.changed == 0:
+        print("Snapshot content changed, with no differences in the tracked fields.")
+    else:
+        print(f"Changes: {result.added} added, {result.removed} removed, {result.changed} changed.")
+    if colours:
+        print(f"Colour changes: {len(colours)}.")
     return "update"
 
 
@@ -223,25 +301,38 @@ def load_current_dataset_json(root: Path) -> dict[str, object]:
     manifest = read_manifest(root)
     if manifest is None or not isinstance(manifest.get("snapshot"), str):
         raise FileNotFoundError("No snapshot yet. Run fetch first.")
-    snapshot_path = data_dir(root) / str(manifest["snapshot"])
-    payload = load_json_text(snapshot_path.read_text(encoding="utf-8"))
+    snapshot_name = str(manifest["snapshot"])
+    snapshot_path = data_dir(root) / snapshot_name
+    if not snapshot_path.is_file():
+        raise FileNotFoundError(f"Snapshot file {snapshot_name} is missing. Run fetch again.")
+    try:
+        text = snapshot_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise DataError(f"Snapshot file {snapshot_path.name} is not valid UTF-8.") from exc
+    payload = load_json_text(text, source=snapshot_path.name)
     if not isinstance(payload, dict):
-        raise FileNotFoundError("Snapshot is not a JSON object.")
+        raise DataError(f"Snapshot file {snapshot_path.name} is not a JSON object.")
     return {str(key): value for key, value in payload.items()}
 
 
 def _last_jsonl(path: Path) -> dict[str, object] | None:
     if not path.is_file():
         return None
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise DataError("changes.jsonl is not valid UTF-8.") from exc
     last = ""
-    for line in path.read_text(encoding="utf-8").splitlines():
+    line_no = 0
+    for number, line in enumerate(text.splitlines(), start=1):
         if line.strip():
             last = line
+            line_no = number
     if not last:
         return None
-    payload = load_json_text(last)
+    payload = load_json_text(last, source=f"changes.jsonl line {line_no}")
     if not isinstance(payload, dict):
-        return None
+        raise DataError(f"changes.jsonl line {line_no} is not a JSON object.")
     return {str(key): value for key, value in payload.items()}
 
 

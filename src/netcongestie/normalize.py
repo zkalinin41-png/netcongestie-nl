@@ -117,6 +117,7 @@ def _postcode_records(
     warnings: list[str],
 ) -> list[Record]:
     names: dict[tuple[str, str], Counter[str]] = {}
+    supply_ids: dict[tuple[str, str], Counter[str]] = {}
     municipalities: dict[tuple[str, str], Counter[str]] = {}
     provinces: dict[tuple[str, str], Counter[str]] = {}
     codes: dict[tuple[str, str, str], Counter[int]] = {}
@@ -124,6 +125,8 @@ def _postcode_records(
         pc4 = row.postcode[:4]
         group = (pc4, row.operator)
         names.setdefault(group, Counter())[row.supply_area_name] += 1
+        if row.supply_area_id:
+            supply_ids.setdefault(group, Counter())[row.supply_area_id] += 1
         municipalities.setdefault(group, Counter())[row.municipality] += 1
         provinces.setdefault(group, Counter())[row.province] += 1
         codes.setdefault((*group, "offtake"), Counter())[row.afname] += 1
@@ -160,6 +163,7 @@ def _postcode_records(
                 status_counts={str(code): count for code, count in sorted(counter.items())},
                 municipality=_mode(municipalities[(pc4, operator)]),
                 province=_mode(provinces[(pc4, operator)]),
+                supply_area_id=_mode(supply_ids.get((pc4, operator), Counter())),
                 lat=lat,
                 lon=lon,
                 geometry_source=GEO_SOURCE_ID if lat is not None else None,

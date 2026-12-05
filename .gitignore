@@ -7,6 +7,9 @@ venv/
 .pytest_cache/
 .cache/
 demo-site/
+web/node_modules/
+web/test-results/
+web/playwright-report/
 dist/
 build/
 *.egg-info/

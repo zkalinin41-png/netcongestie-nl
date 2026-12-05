@@ -11,6 +11,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+from netcongestie.errors import DataError
 from netcongestie.fetchers.http import FetchError, read_url
 from netcongestie.geometry import centroid_lon_lat
 from netcongestie.models import FetchContext, FetchResult
@@ -159,7 +160,18 @@ def _next_link(page: object) -> str | None:
 def _read_cache(path: Path) -> tuple[dict[str, tuple[float, float]], set[str], str | None]:
     if not path.is_file():
         return {}, set(), None
-    payload = load_json_text(path.read_text(encoding="utf-8"))
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise DataError(
+            f"Centroid cache {path.name} is not valid UTF-8. Delete it and run fetch again."
+        ) from exc
+    try:
+        payload = load_json_text(text, source=path.name)
+    except DataError as exc:
+        raise DataError(
+            f"Centroid cache {path.name} is not valid JSON. Delete it and run fetch again."
+        ) from exc
     if not isinstance(payload, dict):
         return {}, set(), None
     raw = payload.get("centroids")

@@ -15,8 +15,9 @@ from netcongestie.site_build import build_site
 from netcongestie.store import read_manifest, write_changes, write_snapshot
 
 
-def run_fetch(root: Path, *, demo: bool) -> Dataset:
-    _guard_demo(root, demo=demo)
+def assemble_dataset(root: Path, *, demo: bool) -> Dataset:
+    """Fetch and normalize. Does not write a snapshot."""
+
     if demo:
         manifest = load_manifest()
         retrieved = manifest.get("retrieved_at")
@@ -37,13 +38,18 @@ def run_fetch(root: Path, *, demo: bool) -> Dataset:
     geometry = PdokPostcode4Fetcher().fetch(
         FetchContext(demo=demo, root=root, needed_postcodes=needed)
     )
-    dataset = build_dataset(
+    return build_dataset(
         capacity,
         geometry,
         retrieved_at=retrieved_at,
         demo=demo,
         demo_note=demo_note,
     )
+
+
+def run_fetch(root: Path, *, demo: bool) -> Dataset:
+    _guard_demo(root, demo=demo)
+    dataset = assemble_dataset(root, demo=demo)
     stored, _changed = write_snapshot(root, dataset)
     return stored
 

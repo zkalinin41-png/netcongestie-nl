@@ -6,7 +6,7 @@ import time
 import urllib.error
 import urllib.request
 
-USER_AGENT = "netcongestie-nl/0.1 (+https://github.com/zkalinin41-png/netcongestie-nl)"
+USER_AGENT = "netcongestie-nl/0.2 (+https://github.com/zkalinin41-png/netcongestie-nl)"
 
 
 class FetchError(Exception):
@@ -38,7 +38,7 @@ def read_url(url: str, *, timeout: int = 180) -> bytes:
             last = exc
             if exc.code not in {429, 500, 502, 503, 504}:
                 raise FetchError(f"HTTP {exc.code} from {url}.") from exc
-        except urllib.error.URLError as exc:
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last = exc
         if attempt < 2:
             time.sleep(delay)

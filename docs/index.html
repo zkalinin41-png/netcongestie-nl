@@ -1,59 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Netcongestie NL</title>
-  <meta name="description" content="Indicative map of Dutch electricity grid congestion from public sources.">
-  <link rel="stylesheet" href="vendor/leaflet.css">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <div class="brand">
-      <span class="mark" aria-hidden="true"></span>
-      <div>
-        <p class="kicker" data-i18n="kicker">Public dataset</p>
-        <h1>Netcongestie NL</h1>
-        <p class="tagline" data-i18n="tagline">Indicative grid congestion from public sources.</p>
-      </div>
-    </div>
-    <div class="header-side">
-      <p id="updated" class="updated"></p>
-      <button type="button" id="lang" class="lang" aria-label="Nederlands">NL</button>
-    </div>
-  </header>
-  <div id="demo-banner" class="banner" hidden></div>
-  <main>
-    <aside>
-      <label class="field" for="direction">
-        <span data-i18n="direction">Direction</span>
-        <div class="segment" role="group" id="direction">
-          <button type="button" data-dir="af" class="is-on" data-i18n="offtake">Offtake</button>
-          <button type="button" data-dir="in" data-i18n="feedin">Feed-in</button>
-        </div>
-      </label>
-      <label class="field" for="operator">
-        <span data-i18n="operator">Operator</span>
-        <select id="operator"></select>
-      </label>
-      <label class="field" for="search">
-        <span data-i18n="searchLabel">Postcode or municipality</span>
-        <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="1012">
-      </label>
-      <div class="stats" id="stats"></div>
-      <div class="legend" id="legend"></div>
-      <p class="note" data-i18n="aggregate">
-        Each dot is a postcode4 area. The colour is the highest PC6 colour code for that operator.
-      </p>
-      <footer class="credits" id="credits"></footer>
-    </aside>
-    <div id="map" role="region" aria-label="Map"></div>
-  </main>
-  <script src="vendor/leaflet.js"></script>
-  <script src="app.js"></script>
-  <noscript>
-    <p>This map needs JavaScript. The JSON API is in <a href="api/latest.json">api/latest.json</a>.</p>
-  </noscript>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Netcongestie NL</title>
+    <meta
+      name="description"
+      content="Indicative map of Dutch electricity grid congestion from public sources."
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme");
+          var dark =
+            theme === "dark" ||
+            (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (error) {
+          /* storage can be blocked; the toggle still works for this visit */
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-_ibB5wlo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C-RRbii-.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p>This map needs JavaScript. The JSON API is in <a href="api/latest.json">api/latest.json</a>.</p>
+    </noscript>
+  </body>
 </html>

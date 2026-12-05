@@ -1,4 +1,4 @@
-"""Paths to files shipped inside the package."""
+"""Paths to files shipped inside the package, and JSON helpers."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from importlib.resources import files
 from pathlib import Path
 from typing import cast
 
-from netcongestie.fetchers.http import FetchError
+from netcongestie.errors import DataError
 
 
 def package_path(*parts: str) -> Path:
@@ -19,19 +19,38 @@ def package_path(*parts: str) -> Path:
     local = Path(__file__).resolve().parent.joinpath(*parts)
     if local.is_file() or local.is_dir():
         return local
-    raise FetchError(f"Package file {'/'.join(parts)} is not available as a real path.")
+    raise DataError(f"Package file {'/'.join(parts)} is not available as a real path.")
 
 
-def load_json_text(text: str) -> object:
-    return cast(object, json.loads(text))
+def load_json_text(text: str, *, source: str | None = None) -> object:
+    try:
+        return cast(object, json.loads(text))
+    except json.JSONDecodeError as exc:
+        where = f" in {source}" if source else ""
+        raise DataError(
+            f"Invalid JSON{where}: {exc.msg} (line {exc.lineno}, column {exc.colno})."
+        ) from exc
 
 
-def load_json_bytes(data: bytes) -> object:
-    return load_json_text(data.decode("utf-8"))
+def load_json_bytes(data: bytes, *, source: str | None = None) -> object:
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        where = f" from {source}" if source else ""
+        raise DataError(f"Response{where} is not valid UTF-8.") from exc
+    return load_json_text(text, source=source)
+
+
+def dump_json(path: Path, payload: dict[str, object]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
 
 
 def load_manifest() -> dict[str, object]:
     payload = load_json_text(package_path("fixtures", "MANIFEST.json").read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
-        raise FetchError("Fixture manifest is not a JSON object.")
+        raise DataError("Fixture manifest is not a JSON object.")
     return {str(key): value for key, value in payload.items()}

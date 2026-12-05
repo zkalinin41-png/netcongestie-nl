@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "netcongestie-nl"
-version = "0.1.0"
+version = "0.2.0"
 description = "Normalized public dataset of Dutch electricity grid congestion (netcongestie)."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -27,7 +27,7 @@ dev = ["mypy>=1.11", "pytest>=8", "ruff>=0.6"]
 netcongestie = "netcongestie.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/zkalinin41-png/netcongestie-nl"
+Homepage = "https://zkalinin41-png.github.io/netcongestie-nl/"
 Source = "https://github.com/zkalinin41-png/netcongestie-nl"
 
 [tool.setuptools.packages.find]
@@ -37,9 +37,7 @@ where = ["src"]
 netcongestie = [
   "py.typed",
   "fixtures/*",
-  "site/*",
-  "site/vendor/*",
-  "site/vendor/images/*",
+  "site/**/*",
 ]
 
 [tool.pytest.ini_options]

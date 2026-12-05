@@ -7,8 +7,11 @@ import re
 import shutil
 from pathlib import Path
 
+from netcongestie.publish import write_products
 from netcongestie.resources import package_path
 from netcongestie.store import load_current_dataset_json
+from netcongestie.supply import attach_supply
+from netcongestie.textutil import slugify
 
 _BADGE = re.compile(r"data_snapshot-\d{4}--\d{2}--\d{2}-2f6f4e")
 
@@ -30,6 +33,7 @@ def build_site(root: Path) -> Path:
     _write(api / "latest.json", payload)
     _write(api / "meta.json", _meta(payload, typed_records))
     _write(api / "map.json", _map(payload, typed_records))
+    write_products(output, root, typed_records, retrieved_at=payload.get("retrieved_at"))
     for slug, group in _by_operator(typed_records).items():
         body = dict(payload)
         body["records"] = group
@@ -49,7 +53,7 @@ def _meta(payload: dict[str, object], records: list[dict[str, object]]) -> dict[
     for record in records:
         operator = record.get("operator")
         if isinstance(operator, str):
-            files[operator] = f"operators/{_slug(operator)}.json"
+            files[operator] = f"operators/{slugify(operator)}.json"
     return {
         "schema_version": payload.get("schema_version"),
         "dataset": "netcongestie-nl",
@@ -65,6 +69,12 @@ def _meta(payload: dict[str, object], records: list[dict[str, object]]) -> dict[
         "files": {
             "latest": "latest.json",
             "map": "map.json",
+            "history": "history.json",
+            "aggregates": "aggregates.json",
+            "supply": "supply.json",
+            "export_geojson": "export.geojson",
+            "export_csv": "export.csv",
+            "alerts": "alerts.json",
             "operators": dict(sorted(files.items())),
         },
     }
@@ -102,6 +112,9 @@ def _map(payload: dict[str, object], records: list[dict[str, object]]) -> dict[s
                 "in_counts": None,
             },
         )
+        stored_supply = record.get("supply_area_id")
+        if isinstance(stored_supply, str) and stored_supply:
+            point["supply_area_id"] = stored_supply
         if record.get("direction") == "offtake":
             point["af"] = record.get("status_code")
             point["af_counts"] = record.get("status_counts")
@@ -110,6 +123,7 @@ def _map(payload: dict[str, object], records: list[dict[str, object]]) -> dict[s
             point["in"] = record.get("status_code")
             point["in_counts"] = record.get("status_counts")
     ordered = [points[key] for key in sorted(points)]
+    attach_supply(ordered, records)
     operators = sorted({str(point["op"]) for point in ordered})
     return {
         "retrieved_at": payload.get("retrieved_at"),
@@ -136,27 +150,27 @@ def _by_operator(records: list[dict[str, object]]) -> dict[str, list[dict[str, o
         operator = record.get("operator")
         if not isinstance(operator, str):
             continue
-        grouped.setdefault(_slug(operator), []).append(record)
+        grouped.setdefault(slugify(operator), []).append(record)
     return dict(sorted(grouped.items()))
-
-
-def _slug(value: str) -> str:
-    chars = [char.lower() if char.isalnum() else "-" for char in value]
-    slug = "".join(chars).strip("-")
-    while "--" in slug:
-        slug = slug.replace("--", "-")
-    return slug or "unknown"
 
 
 def _copy_static(output: Path) -> None:
     site = package_path("site")
-    for name in ("index.html", "app.js", "style.css"):
-        shutil.copyfile(site / name, output / name)
-    vendor_src = site / "vendor"
-    vendor_dst = output / "vendor"
-    if vendor_dst.exists():
-        shutil.rmtree(vendor_dst)
-    shutil.copytree(vendor_src, vendor_dst)
+    index = site / "index.html"
+    if not index.is_file():
+        raise FileNotFoundError("The web build is missing. From web/, run npm run build.")
+    shutil.copyfile(index, output / "index.html")
+    for stale in ("app.js", "style.css"):
+        leftover = output / stale
+        if leftover.is_file():
+            leftover.unlink()
+    for folder in ("vendor", "assets"):
+        existing = output / folder
+        if existing.exists():
+            shutil.rmtree(existing)
+    assets = site / "assets"
+    if assets.is_dir():
+        shutil.copytree(assets, output / "assets")
 
 
 def _write(path: Path, payload: dict[str, object]) -> None:

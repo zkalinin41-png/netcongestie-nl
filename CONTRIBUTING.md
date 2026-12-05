@@ -14,14 +14,15 @@ Thanks for looking. The useful way to help is to add a source that is public, ma
 ## Checks
 
 ```bash
-pip install -e ".[dev]"
-ruff check .
-ruff format --check .
-mypy
-pytest
+python3 -m pip install -e ".[dev]"
+python3 -m ruff check .
+python3 -m ruff format --check .
+python3 -m mypy
+python3 -m pytest
+cd web && npm ci && npm run build && npx playwright test
 ```
 
-`netcongestie --demo` must keep working without a network connection.
+`netcongestie --demo` must keep working without a network connection. The built site in `src/netcongestie/site` has to match `npm run build`.
 
 ## Pull requests
 
