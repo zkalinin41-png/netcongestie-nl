@@ -28,6 +28,10 @@ The A to F mean is documented in the README and `aggregates.json`. It is not an 
 
 Checked 2026-12-05: TenneT is not named in the regional operators' terms. The ACM workbook states no licence. officielebekendmakingen.nl did not allow a redistributed permits layer.
 
+## D9 The map follows a neutral product UI
+
+Dark surfaces, hairline borders, and Inter. No third-party name or logo. Light mode uses the same layout. The basemap switches with the theme. Red is the worst congestion colour.
+
 ## D8 Deploy the committed site on push
 
 The daily job refreshes data. `pages.yml` publishes `docs/` on push so the map and API do not wait for the next schedule.

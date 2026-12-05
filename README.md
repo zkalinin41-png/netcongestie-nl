@@ -6,11 +6,11 @@ A normalized, refreshable dataset of Dutch electricity grid congestion, built on
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f6f4e)](LICENSE)
 [![data snapshot](https://img.shields.io/badge/data_snapshot-2026--12--04-2f6f4e)](docs/api/meta.json)
 
-![Map with a postcode search for 7471](docs/images/ui-map.png)
+![Map and detail panel in dark mode](docs/images/after-map-detail-dark.png)
 
 The picture is the site built from the 2026-12-04 snapshot, with postcode 7471 in the search box (offtake / afname). Dots are postcode4 areas. Red means the source colour code is 3.
 
-![Area details for 7471, including the colour history chart](docs/images/ui-area.png)
+![The same view in light mode](docs/images/after-map-detail-light.png)
 
 ## Quickstart
 
@@ -105,9 +105,7 @@ React, Tailwind, and the shadcn pattern (Radix, `cmdk`, cards, tabs, a sheet for
 <iframe src="https://zkalinin41-png.github.io/netcongestie-nl/?embed=1" title="Netcongestie NL" width="100%" height="480" style="border:0"></iframe>
 ```
 
-![Dark mode](docs/images/ui-dark.png)
-
-![Mobile layout](docs/images/ui-mobile.png)
+![Places, with grades and bars](docs/images/after-places-dark.png)
 
 ## How the data is built
 
