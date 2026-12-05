@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+@import "@fontsource/newsreader/latin-500.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #efeae2;
+  --panel: #f7f4ef;
+  --ink: #1a2421;
+  --muted: #3e4a44;
+  --line: #ddd4c6;
+  --pine: #0c5c48;
+  --header: #14332c;
+  --header-ink: #f3f7f4;
+  --shadow: 0 18px 50px rgba(20, 36, 32, 0.16);
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #101412;
+  --panel: #1a211e;
+  --ink: #e7efe9;
+  --muted: #c5d0c8;
+  --line: #2c3833;
+  --pine: #1f8a6a;
+  --header: #0c1210;
+  --header-ink: #e7efe9;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-pine: var(--pine);
+  --color-header: var(--header);
+  --color-header-ink: var(--header-ink);
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: Newsreader, Georgia, serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  z-index: 80;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 8px 12px;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

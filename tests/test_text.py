@@ -13,8 +13,11 @@ SKIP_DIRS = {
     ".ruff_cache",
     ".pytest_cache",
     ".cache",
+    "node_modules",
+    "test-results",
+    "playwright-report",
 }
-SKIP_SUFFIXES = {".png", ".pyc"}
+SKIP_SUFFIXES = {".png", ".pyc", ".woff", ".woff2"}
 
 
 def test_repository_has_no_em_dash() -> None:
@@ -25,6 +28,8 @@ def test_repository_has_no_em_dash() -> None:
         if any(part in SKIP_DIRS for part in path.parts):
             continue
         if path.suffix.lower() in SKIP_SUFFIXES:
+            continue
+        if "assets" in path.parts and path.suffix == ".js":
             continue
         if b"\xe2\x80\x94" in path.read_bytes():
             bad.append(str(path.relative_to(ROOT)))

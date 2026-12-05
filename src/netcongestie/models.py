@@ -136,6 +136,7 @@ class Record:
     quarter: str | None = None
     detail_url: str | None = None
     note: str | None = None
+    supply_area_id: str | None = None
     lat: float | None = None
     lon: float | None = None
     geometry_source: str | None = None
@@ -178,6 +179,7 @@ class Record:
             "quarter": self.quarter or None,
             "detail_url": self.detail_url or None,
             "note": self.note or None,
+            "supply_area_id": self.supply_area_id,
             "lat": self.lat,
             "lon": self.lon,
             "geometry_source": self.geometry_source,

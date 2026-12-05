@@ -61,11 +61,26 @@ A sample feature (postcode 1184) came back as a GeoJSON `MultiPolygon` in WGS84,
 
 The derived centroid cache is `data/reference/pc4_centroids.json`. It also remembers postcode4 values that the 2024 layer does not contain, so a daily run does not ask PDOK for those again.
 
+### 3. PDOK Locatieserver, queried live and not stored
+
+Used only when someone searches an address. Postcode colours do not come from here.
+
+| Item | Value |
+| --- | --- |
+| Endpoint | `https://api.pdok.nl/bzk/locatieserver/search/v3_1/free` |
+| Key | None |
+| CORS | `Access-Control-Allow-Origin: *` on 2026-12-05 |
+| Hits | BAG (Kadaster): postcode, place name, municipality, province |
+| Stored in git | No |
+
+Attribute: Basisregistratie Adressen en Gebouwen (BAG), Kadaster, via PDOK Locatieserver. Confirm the current BAG terms on pdok.nl before you copy a bulk extract. This project does not copy one.
+
 ## Checked and not shipped
 
 | Source | What happened | Why it is not in v0.1 |
 | --- | --- | --- |
-| TenneT files on the same download API (`tennetcongestie.csv`, 17,583 bytes, 272 rows; `tennetgebieden.csv`, 5,942 bytes, 23 rows) | Download works without an account. | TenneT is not a party named in the open-environment terms, so reuse is not established. |
+| TenneT files on the same download API (`tennetcongestie.csv`, 17,583 bytes, 272 rows; `tennetgebieden.csv`, 5,942 bytes, 23 rows) | Download works without an account. Rechecked 2026-12-05: the open-environment terms still name only Liander, Stedin, Enexis, Westland, Rendo, and Coteq. | TenneT is not a party named in those terms, so reuse is not established. |
+| officielebekendmakingen.nl permits | The search site answers, rate-limits, and sends `X-Frame-Options: SAMEORIGIN`. An SRU explain request returned HTTP 500 on 2026-12-05. | No licence statement was found that allows a redistributed solar, wind, or battery permits layer. |
 | Liander "Transportschaarste" on data.overheid.nl | Catalog record `transportschaarste-beschikbare-capaciteit-elektriciteitsnet`, licence CC BY 4.0, updated 2022-12-12. | The only resources are HTML pages, not a file of areas. |
 | Liander open-data disclaimer | `https://www.liander.nl/over-ons/open-data/disclaimer` allows copying with attribution for that site. | No current machine-readable congestion extract was found there. Outage and consumption sets are a different subject. |
 | Enexis open data | `https://www.enexis.nl/over-ons/waar-staan-wij-voor/open-data` | The congestion-management profile is sent by email after a form. Consumption data is not congestion status. |

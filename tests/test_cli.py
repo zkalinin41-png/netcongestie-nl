@@ -21,12 +21,22 @@ def test_demo_is_offline_and_builds_a_site(tmp_path: Path, monkeypatch: pytest.M
     meta = tmp_path / "api" / "meta.json"
     index = tmp_path / "index.html"
     assert index.is_file()
-    assert (tmp_path / "vendor" / "leaflet.js").is_file()
+    assert 'id="root"' in index.read_text(encoding="utf-8")
+    assert list((tmp_path / "assets").glob("*.js"))
+    assert (tmp_path / "api" / "history.json").is_file()
+    assert (tmp_path / "api" / "aggregates.json").is_file()
+    assert (tmp_path / "api" / "supply.json").is_file()
+    assert (tmp_path / "alerts.xml").is_file()
+    assert (tmp_path / "api" / "feeds" / "postcodes" / "7471.json").is_file()
     payload = json.loads(map_path.read_text(encoding="utf-8"))
     assert payload["demo"] is True
     note = str(payload["demo_note"]).lower()
     assert "recorded" in note
     assert payload["points"]
+    coteq = next(
+        point for point in payload["points"] if point["pc4"] == "7471" and point["op"] == "Coteq"
+    )
+    assert coteq["supply_area_id"] == "GO"
     operators = {point["op"] for point in payload["points"]}
     assert {"Liander", "Enexis", "Stedin", "Coteq", "Rendo", "Westland"} <= operators
     latest_payload = json.loads(latest.read_text(encoding="utf-8"))

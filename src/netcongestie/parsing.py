@@ -41,8 +41,16 @@ def parse_postcodes(text: str) -> tuple[tuple[Postcode6Row, ...], tuple[str, ...
     rows: list[Postcode6Row] = []
     warnings: list[str] = []
     skipped = 0
-    reader = csv.DictReader(io.StringIO(text), delimiter=";")
-    for raw in reader:
+    reader = _open_csv(
+        text,
+        "postcode",
+        {"postcode", "afname", "opwek", "RNB_postcode"},
+    )
+    try:
+        raw_rows = list(reader)
+    except csv.Error as exc:
+        raise ValueError(f"The postcode file is not semicolon-separated CSV: {exc}.") from exc
+    for raw in raw_rows:
         postcode = (raw.get("postcode") or "").strip()
         try:
             afname = _code(raw.get("afname") or "")
@@ -87,8 +95,12 @@ def parse_postcodes(text: str) -> tuple[tuple[Postcode6Row, ...], tuple[str, ...
 def parse_supply_areas(text: str) -> tuple[tuple[SupplyAreaRow, ...], tuple[str, ...]]:
     rows: list[SupplyAreaRow] = []
     warnings: list[str] = []
-    reader = csv.DictReader(io.StringIO(text), delimiter=";")
-    for raw in reader:
+    reader = _open_csv(text, "supply-area", {"voedingsgebied_id", "RNB"})
+    try:
+        raw_rows = list(reader)
+    except csv.Error as exc:
+        raise ValueError(f"The supply-area file is not semicolon-separated CSV: {exc}.") from exc
+    for raw in raw_rows:
         area_id = (raw.get("voedingsgebied_id") or "").strip()
         operator = (raw.get("RNB") or "").strip()
         if area_id == "" or operator == "":
@@ -123,6 +135,22 @@ def parse_supply_areas(text: str) -> tuple[tuple[SupplyAreaRow, ...], tuple[str,
         except ValueError as exc:
             _warn(warnings, f"Skipped supply area {area_id}: {exc}.")
     return tuple(rows), tuple(warnings)
+
+
+def _open_csv(text: str, kind: str, required: set[str]) -> csv.DictReader[str]:
+    if "\x00" in text:
+        raise ValueError(f"The {kind} file is not a text CSV.")
+    try:
+        reader = csv.DictReader(io.StringIO(text), delimiter=";")
+        names = list(reader.fieldnames or [])
+    except csv.Error as exc:
+        raise ValueError(f"The {kind} file is not semicolon-separated CSV: {exc}.") from exc
+    if not names:
+        raise ValueError(f"The {kind} file has no header row.")
+    missing = sorted(required - set(names))
+    if missing:
+        raise ValueError(f"The {kind} file is missing required columns: {', '.join(missing)}.")
+    return reader
 
 
 def _cell(raw: Mapping[str, str | None], key: str) -> str:
