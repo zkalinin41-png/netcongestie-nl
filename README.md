@@ -4,7 +4,7 @@ A normalized, refreshable dataset of Dutch electricity grid congestion, built on
 
 [![CI](https://github.com/zkalinin41-png/netcongestie-nl/actions/workflows/ci.yml/badge.svg)](https://github.com/zkalinin41-png/netcongestie-nl/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f6f4e)](LICENSE)
-[![data snapshot](https://img.shields.io/badge/data_snapshot-2026--12--04-2f6f4e)](docs/api/meta.json)
+[![data snapshot](https://img.shields.io/badge/data_snapshot-2026--12--06-2f6f4e)](docs/api/meta.json)
 
 ![Map and detail panel in dark mode](docs/images/after-map-detail-dark.png)
 
